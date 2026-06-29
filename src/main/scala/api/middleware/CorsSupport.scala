@@ -45,6 +45,7 @@ object CorsSupport
           "Authorization",
           "X-Api-Key",
           "X-Request-ID",
+          "Origin",
         )
       )
       .withExposedHeaders(
@@ -52,6 +53,7 @@ object CorsSupport
           "X-Rate-Limit-Remaining",
           "X-Rate-Limit-Reset",
           "X-Request-ID",
+          "Origin",
         )
       )
   end settings
