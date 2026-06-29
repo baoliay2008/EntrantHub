@@ -6,6 +6,7 @@ import scala.concurrent.ExecutionContext
 import org.apache.pekko.http.cors.scaladsl.CorsDirectives.cors
 import org.apache.pekko.http.cors.scaladsl.CorsRejection
 import org.apache.pekko.http.scaladsl.model.StatusCodes
+import org.apache.pekko.http.scaladsl.model.headers.RawHeader
 import org.apache.pekko.http.scaladsl.server.Directives.*
 import org.apache.pekko.http.scaladsl.server.{ ExceptionHandler, RejectionHandler, Route }
 import org.apache.pekko.http.scaladsl.server.{
@@ -30,6 +31,7 @@ object MainRouter
   ): Route =
     handleExceptions(exceptionHandler) {
       handleRejections(rejectionHandler) {
+        respondWithDefaultHeader(RawHeader("Vary", "Origin")) {
         cors(middleware.CorsSupport.settings) {
           pathPrefix("api" / "v1") {
             api.endpoints.gsoc.GsocRouter.routes
@@ -39,6 +41,7 @@ object MainRouter
           } ~
             healthRoutes ~
             rootRoute
+        }
         }
       }
     }
